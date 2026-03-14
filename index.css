@@ -1,0 +1,197 @@
+
+:root {
+    --dark-green: #051F20;
+    --forest-green: #0B2B26;
+    --deep-teal: #163832;
+    --muted-green: #235347;
+    --sage-green: #8EB69B;
+    --light-mint: #DAF1DE;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--light-mint);
+    color: var(--dark-green);
+    transition: 0.3s;
+    font-size: 1.1rem; /* تكبير الخط العام */
+}
+
+header {
+    background-color: var(--forest-green);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.logo-area { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.logo-img { width: 70px; height: 70px; border-radius: 50%; background-color: var(--sage-green); display: flex; justify-content: center; align-items: center; border: 3px solid var(--light-mint); }
+
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+
+.nav-btn {
+    background-color: var(--muted-green);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--white);
+    color: var(--dark-green);
+    transform: translateY(-3px);
+}
+
+/* سلايدر الصور */
+.slider-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.slides { display: flex; transition: transform 0.6s ease-in-out; }
+.slide { min-width: 100%; height: 500px; object-fit: cover; }
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 5px;
+}
+.next { left: 15px; }
+.prev { right: 15px; }
+
+/* قسم الفيديو والنص (تعديل الألوان والخطوط) */
+.content-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--muted-green); /* تغيير لون المربع */
+    color: white; /* تغيير لون النص ليتناسب مع الخلفية الداكنة */
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.video-box { flex: 1; min-width: 300px; }
+.video-box video { width: 100%; border-radius: 20px; border: 4px solid var(--sage-green); }
+
+.text-box { flex: 2; }
+.text-box h2 { font-size: 2.2rem; margin-bottom: 15px; color: var(--light-mint); }
+.text-box p { font-size: 1.3rem; line-height: 1.9; }
+
+/* قسم الأهداف الجديد */
+.goals-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 25px;
+    border-right: 10px solid var(--forest-green);
+}
+
+.goal-img { flex: 1; min-width: 300px; }
+.goal-img img { width: 100%; border-radius: 20px; height: 300px; object-fit: cover; }
+
+.goal-text { flex: 2; }
+.goal-text h2 { color: var(--forest-green); font-size: 2.2rem; }
+.goal-text p { font-size: 1.3rem; color: var(--dark-green); line-height: 1.9; }
+
+footer { background-color: var(--dark-green); color: var(--light-mint); text-align: center; padding: 30px; margin-top: 50px; font-size: 1.1rem; }
+
+.accessibility { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; }
+.acc-btn { background: var(--sage-green); color: var(--dark-green); border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+@media (max-width: 850px) {
+    .content-section, .goals-section { flex-direction: column; text-align: center; }
+}
+
+.acc-btn {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    /* باقي التنسيقات الموجودة عندك سابقاً */
+}
+
+/* تنسيق منطقة الشعار بالكامل */
+.logo-area {
+    display: flex;
+    align-items: center; /* لضمان توسط الشعار والنص عمودياً */
+    gap: 15px; /* مسافة بين الصورة والنص */
+    padding: 10px 0;
+}
+
+/* تنسيق حاوية الصورة */
+.logo-img img {
+    width: 65px; /* حجم مثالي يوازن بين الظهور والرقة */
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease; /* تأثير بسيط عند المرور بالماوس */
+}
+
+/* تكبير بسيط للشعار عند تمرير الماوس عليه */
+.logo-area:hover img {
+    transform: scale(1.05);
+}
+
+/* تنسيق النص المجاور للشعار */
+.logo-area h1 {
+    font-size: 1.6rem;
+    color: var(--white); /* ليتناسب مع الهيدر العنابي */
+    font-weight: bold;
+    margin: 0;
+}
+
+/* استجابة الشعار للهواتف */
+@media (max-width: 768px) {
+    .logo-img img {
+        width: 50px; /* حجم أصغر قليلاً للموبايل */
+    }
+    .logo-area h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* تنسيق أزرار اللغة */
+.top-lang-bar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+.lang-btn {
+    background-color: #051F20;
+    color: #DAF1DE;
+    border: 1px solid #DAF1DE;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.lang-btn:hover {
+    background-color: #DAF1DE;
+    color: #051F20;
+}

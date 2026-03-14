@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييماتنا - لوفينغ هومز</title>
+    <link rel="stylesheet" href="reviews.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="page-title">لوفينغ هومز</h1>
+        <div class="lang-container">
+            <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+        </div>
+    </div>
+    <nav id="nav-menu">
+        <a href="index.html" class="nav-btn">الرئيسية</a>
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn">خدماتنا</a>
+        <a href="products.html" class="nav-btn">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn">اتصل بنا</a>
+        <a href="location.html" class="nav-btn">موقعنا</a>
+        <a href="reviews.html" class="nav-btn" style="background: var(--muted-green);">التقييمات</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 id="pageTitle" style="text-align: center; color: var(--forest-green); margin-bottom: 30px;">رأيك يهمنا</h2>
+
+    <div class="rating-box">
+        <h3 id="exp-title">كيف كانت تجربتك معنا؟</h3>
+        <div class="stars" id="starRating">
+            <span onclick="setRating(1)">★</span>
+            <span onclick="setRating(2)">★</span>
+            <span onclick="setRating(3)">★</span>
+            <span onclick="setRating(4)">★</span>
+            <span onclick="setRating(5)">★</span>
+        </div>
+        <textarea id="reviewText" rows="4" placeholder="اكتب رأيك هنا..."></textarea>
+        <button class="submit-review" id="submit-btn" onclick="submitReview()">ارسال التقييم</button>
+    </div>
+
+    <div id="reviewsList">
+        <div class="review-card">
+            <div class="review-header">
+                <span class="user-name">أحمد المعاني</span>
+                <span class="user-stars">★★★★★</span>
+            </div>
+            <p>"فندق رائع جداً، كلبي كان سعيداً جداً والخدمة ممتازة!"</p>
+        </div>
+        <div class="review-card">
+            <div class="review-header">
+                <span class="user-name">سارة خالد</span>
+                <span class="user-stars">★★★★☆</span>
+            </div>
+            <p>"المكان نظيف والتعامل راقي جداً، شكراً لكم."</p>
+        </div>
+    </div>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()">🌗</button>
+    <button class="acc-btn" onclick="speakText()">🔊</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">A-</button>
+</div>
+
+<footer>
+    <p>© 2026 فندق لوفينغ هومز - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز",
+            nav: ["الرئيسية", "عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            pageTitle: "رأيك يهمنا",
+            expTitle: "كيف كانت تجربتك معنا؟",
+            placeholder: "اكتب رأيك هنا...",
+            btnText: "ارسال التقييم"
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["Home", "About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            pageTitle: "Your Opinion Matters",
+            expTitle: "How was your experience with us?",
+            placeholder: "Write your review here...",
+            btnText: "Submit Review"
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('pageTitle').innerText = t.pageTitle;
+        document.getElementById('exp-title').innerText = t.expTitle;
+        document.getElementById('reviewText').placeholder = t.placeholder;
+        document.getElementById('submit-btn').innerText = t.btnText;
+        
+        const navLinks = document.querySelectorAll('#nav-menu .nav-btn');
+        t.nav.forEach((text, i) => navLinks[i].innerText = text);
+    }
+
+    let currentRating = 0;
+    function setRating(n) {
+        currentRating = n;
+        const stars = document.querySelectorAll('.stars span');
+        stars.forEach((star, index) => {
+            star.classList.toggle('active', index < n);
+        });
+    }
+
+    function submitReview() {
+        if (currentRating === 0) { alert("يرجى اختيار عدد النجوم أولاً!"); return; }
+        alert("شكراً لك! تم إرسال تقييمك بنجاح.");
+        location.reload();
+    }
+
+    function toggleMode() { document.body.classList.toggle('dark-mode'); }
+    function changeFontSize(step) {
+        document.querySelectorAll('p, h2, h3, .user-name, textarea').forEach(el => {
+            let size = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (size + step) + 'px';
+        });
+    }
+
+    function speakText() {
+        const content = document.documentElement.lang === 'ar' 
+            ? "صفحة التقييمات. شاركنا رأيك في خدماتنا." 
+            : "Reviews page. Share your opinion about our services.";
+        const msg = new SpeechSynthesisUtterance(content);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+
+</body>
+</html>

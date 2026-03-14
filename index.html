@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينغ هومز - Loving Homes</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+
+<div class="top-lang-bar">
+    <button onclick="changeLanguage('ar')" class="lang-btn">العربية</button>
+    <button onclick="changeLanguage('en')" class="lang-btn">English</button>
+</div>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="main-title">لوفينغ هومز - Loving Homes</h1>
+    </div>
+    <nav id="main-nav">
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn">خدماتنا</a>
+        <a href="products.html" class="nav-btn">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn">اتصل بنا</a>
+        <a href="location.html" class="nav-btn">موقعنا</a>
+        <a href="reviews.html" class="nav-btn">التقييمات</a>
+    </nav>
+</header>
+
+<div class="slider-container">
+    <div class="slides" id="slides">
+        <img src="rr.jpg" class="slide" alt="فندق الكلاب">
+        <img src="ee.jpg" class="slide" alt="كلب سعيد">
+        <img src="ww.jpg" class="slide" alt="غرف فندقية">
+    </div>
+    <button class="prev" onclick="moveSlide(1)">&#10095;</button>
+    <button class="next" onclick="moveSlide(-1)">&#10094;</button>
+</div>
+
+<div class="content-section">
+    <div class="video-box">
+        <video controls muted loop>
+            <source src="FFR.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="text-box">
+        <h2 id="about-h2">عن لوفينغ هومز</h2>
+        <p id="about-p">
+            نحن نقدم بيئة استثنائية تجمع بين الترفيه والأمان. فندقنا في هونج كونج مجهز بأحدث أنظمة الذكاء الاصطناعي لمراقبة صحة ونشاط الكلاب، مع توفير غرف مكيفة ومساحات خضراء شاسعة للركض واللعب بحرية تامة.
+        </p>
+    </div>
+</div>
+
+<div class="goals-section">
+    <div class="goal-text">
+        <h2 id="goals-h2">أهدافنا ورؤيتنا</h2>
+        <p id="goals-p">
+            هدفنا الأساسي هو أن نكون الخيار الأول والآمن لكل صاحب كلب في هونج كونج. نسعى لخلق مجتمع متكامل يوفر للكلاب حياة صحية وسعيدة بعيداً عن ضغوطات المدينة، من خلال تقديم خدمات رعاية طبية أولية، وتدريبات سلوكية، وبرامج ترفيهية يومية تجعل من إقامة كلبك عطلة حقيقية.
+        </p>
+    </div>
+    <div class="goal-img">
+        <img src="d.jpg" alt="هدفنا في رعاية الكلاب">
+    </div>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()">🌗 تبديل الوضع</button>
+    <button class="acc-btn" onclick="speakText()">🔊 قراءة النصوص</button>
+    <button class="acc-btn" onclick="changeFontSize(2)" title="تكبير الخط">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)" title="تصغير الخط">A-</button>
+</div>
+
+<footer>
+    <p>&copy; 2026 فندق لوفينغ هومز - هونج كونج | جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    // بيانات الترجمة
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز - Loving Homes",
+            nav: ["عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            aboutH: "عن لوفينغ هومز",
+            aboutP: "نحن نقدم بيئة استثنائية تجمع بين الترفيه والأمان. فندقنا في هونج كونج مجهز بأحدث أنظمة الذكاء الاصطناعي لمراقبة صحة ونشاط الكلاب، مع توفير غرف مكيفة ومساحات خضراء شاسعة للركض واللعب بحرية تامة.",
+            goalsH: "أهدافنا ورؤيتنا",
+            goalsP: "هدفنا الأساسي هو أن نكون الخيار الأول والآمن لكل صاحب كلب في هونج كونج. نسعى لخلق مجتمع متكامل يوفر للكلاب حياة صحية وسعيدة بعيداً عن ضغوطات المدينة، من خلال تقديم خدمات رعاية طبية أولية، وتدريبات سلوكية، وبرامج ترفيهية يومية تجعل من إقامة كلبك عطلة حقيقية."
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            aboutH: "About Loving Homes",
+            aboutP: "We offer an exceptional environment that combines entertainment and safety. Our hotel in Hong Kong is equipped with the latest AI systems to monitor dog health and activity, providing air-conditioned rooms and vast green spaces for them to run and play freely.",
+            goalsH: "Our Goals & Vision",
+            goalsP: "Our main goal is to be the first and safest choice for every dog owner in Hong Kong. We strive to create an integrated community that provides dogs with a healthy and happy life away from city stress, by offering primary medical care, behavioral training, and daily entertainment programs."
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        
+        document.getElementById('main-title').innerText = t.title;
+        document.getElementById('about-h2').innerText = t.aboutH;
+        document.getElementById('about-p').innerText = t.aboutP;
+        document.getElementById('goals-h2').innerText = t.goalsH;
+        document.getElementById('goals-p').innerText = t.goalsP;
+        
+        const navLinks = document.querySelectorAll('#main-nav .nav-btn');
+        t.nav.forEach((text, index) => {
+            navLinks[index].innerText = text;
+        });
+    }
+
+    // الدالات السابقة
+    let currentSlide = 0;
+    function moveSlide(direction) {
+        const slides = document.getElementById('slides');
+        const total = slides.children.length;
+        currentSlide = (currentSlide + direction + total) % total;
+        slides.style.transform = `translateX(${currentSlide * 100}%)`;
+    }
+
+    function toggleMode() {
+        document.body.style.backgroundColor = document.body.style.backgroundColor === 'rgb(5, 31, 32)' ? '#DAF1DE' : '#051F20';
+        document.body.style.color = document.body.style.color === 'white' ? '#051F20' : 'white';
+    }
+
+    function speakText() {
+        const text = document.getElementById('about-p').innerText + " " + document.getElementById('goals-p').innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function changeFontSize(step) {
+        const elements = document.querySelectorAll('body, p, h1, h2, a, button');
+        elements.forEach(el => {
+            let currentSize = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (currentSize + step) + 'px';
+        });
+    }
+</script>
+
+</body>
+</html>

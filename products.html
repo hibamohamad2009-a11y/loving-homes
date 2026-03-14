@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتجاتنا - لوفينغ هومز</title>
+    <link rel="stylesheet" href="products.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="page-title">لوفينغ هومز</h1>
+        <div class="lang-container">
+            <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+        </div>
+    </div>
+    <nav id="nav-menu">
+        <a href="index.html" class="nav-btn">الرئيسية</a>
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn">خدماتنا</a>
+        <a href="products.html" class="nav-btn" style="background: var(--muted-green);">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn">اتصل بنا</a>
+        <a href="location.html" class="nav-btn">موقعنا</a>
+        <a href="reviews.html" class="nav-btn">التقييمات</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 id="store-title" style="text-align: center; font-size: 2.5rem; color: var(--forest-green); margin-bottom: 40px;">متجرنا الحصري</h2>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <img src="rre.jpg" alt="طوق ذكي">
+            <h3 id="p1-t">طوق التتبع الذكي GPS</h3>
+            <span class="price">35.00 HKD</span>
+            <button class="buy-btn" id="btn1">إضافة للسلة</button>
+        </div>
+        <div class="product-card">
+            <img src="wq.jpg" alt="طعام عضوي">
+            <h3 id="p2-t">طعام عضوي ممتاز (5kg)</h3>
+            <span class="price">18.50 HKD</span>
+            <button class="buy-btn" id="btn2">إضافة للسلة</button>
+        </div>
+        <div class="product-card">
+            <img src="e.jpg" alt="سرير مريح">
+            <h3 id="p3-t">سرير تقويم العظام</h3>
+            <span class="price">42.00 HKD</span>
+            <button class="buy-btn" id="btn3">إضافة للسلة</button>
+        </div>
+        <div class="product-card">
+            <img src="M.jpg" alt="لعبة تفاعلية">
+            <h3 id="p4-t">كرة الألغاز التفاعلية</h3>
+            <span class="price">12.00 HKD</span>
+            <button class="buy-btn" id="btn4">إضافة للسلة</button>
+        </div>
+        <div class="product-card">
+            <img src="N.jpg" alt="شامبو طبيعي">
+            <h3 id="p5-t">شامبو عطري طبيعي</h3>
+            <span class="price">25.50 HKD</span>
+            <button class="buy-btn" id="btn5">إضافة للسلة</button>
+        </div>
+        <div class="product-card">
+            <img src="WR.jpg" alt="وعاء طعام">
+            <h3 id="p6-t">وعاء طعام مضاد للانزلاق</h3>
+            <span class="price">15.00 HKD</span>
+            <button class="buy-btn" id="btn6">إضافة للسلة</button>
+        </div>
+    </div>
+
+    <div class="quality-promise">
+        <h2 id="promise-title">وعدنا بالجودة العالية</h2>
+        <p id="promise-text">نحن في لوفينغ هومز نقدم حلولاً مختارة بعناية. جميع معروضاتنا تتميز بجودة عالمية وتخضع لاختبارات صارمة لضمان سلامة وراحة حيوانك الأليف.</p>
+    </div>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()">🌗</button>
+    <button class="acc-btn" onclick="speakText()">🔊</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">A-</button>
+</div>
+
+<script>
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز",
+            nav: ["الرئيسية", "عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            storeT: "متجرنا الحصري",
+            p1T: "طوق التتبع الذكي GPS", p2T: "طعام عضوي ممتاز (5kg)", p3T: "سرير تقويم العظام",
+            p4T: "كرة الألغاز التفاعلية", p5T: "شامبو عطري طبيعي", p6T: "وعاء طعام مضاد للانزلاق",
+            buyBtn: "إضافة للسلة",
+            promiseT: "وعدنا بالجودة العالية",
+            promiseP: "نحن في لوفينغ هومز نقدم حلولاً مختارة بعناية. جميع معروضاتنا تتميز بجودة عالمية وتخضع لاختبارات صارمة لضمان سلامة وراحة حيوانك الأليف."
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["Home", "About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            storeT: "Our Exclusive Store",
+            p1T: "Smart GPS Tracking Collar", p2T: "Premium Organic Food (5kg)", p3T: "Orthopedic Bed",
+            p4T: "Interactive Puzzle Ball", p5T: "Natural Aromatic Shampoo", p6T: "Anti-slip Food Bowl",
+            buyBtn: "Add to Cart",
+            promiseT: "Our Quality Promise",
+            promiseP: "At Loving Homes, we provide carefully selected solutions. All our products feature world-class quality and undergo strict testing to ensure your pet's safety and comfort."
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('store-title').innerText = t.storeT;
+        document.getElementById('promise-title').innerText = t.promiseT;
+        document.getElementById('promise-text').innerText = t.promiseP;
+        
+        for(let i=1; i<=6; i++) {
+            document.getElementById('p'+i+'-t').innerText = t['p'+i+'T'];
+            document.getElementById('btn'+i).innerText = t.buyBtn;
+        }
+
+        const navLinks = document.querySelectorAll('#nav-menu .nav-btn');
+        t.nav.forEach((text, i) => navLinks[i].innerText = text);
+    }
+
+    function toggleMode() { document.body.classList.toggle('dark-mode'); }
+
+    function speakText() {
+        const text = document.getElementById('promise-text').innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function changeFontSize(step) {
+        document.querySelectorAll('body, p, h1, h2, h3, .price, .buy-btn').forEach(el => {
+            let size = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (size + step) + 'px';
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا - لوفينغ هومز</title>
+    <link rel="stylesheet" href="services.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="page-title">لوفينغ هومز</h1>
+        <div class="lang-container">
+            <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+        </div>
+    </div>
+    <nav id="nav-menu">
+        <a href="index.html" class="nav-btn">الرئيسية</a>
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn" style="border-bottom: 2px solid var(--sage-green);">خدماتنا</a>
+        <a href="products.html" class="nav-btn">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn">اتصل بنا</a>
+        <a href="location.html" class="nav-btn">موقعنا</a>
+        <a href="reviews.html" class="nav-btn">التقييمات</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="intro-section">
+        <h2 id="main-title">خدماتنا المتميزة</h2>
+        <p id="main-desc">نحن فخورون بتقديم مجموعة متكاملة من الخدمات التي صُممت خصيصاً لتلبي احتياجات كلبك البدنية والنفسية، مع ضمان أعلى معايير الأمان والراحة في هونج كونج.</p>
+    </div>
+    
+    <div class="services-grid">
+        <div class="service-card"><img src="eee.jpg"><div class="card-content"><h3 id="s1-t">إقامة 5 نجوم</h3><p id="s1-p">أجنحة فاخرة مع تحكم كامل بالحرارة وإضاءة مريحة تضمن نوماً هادئاً.</p></div></div>
+        <div class="service-card"><img src="q.jpg"><div class="card-content"><h3 id="s2-t">السبا والحلاقة</h3><p id="s2-p">خدمات تنظيف كاملة، قص شعر، وتقليم أظافر باستخدام منتجات طبيعية 100% تناسب بشرة الكلاب الحساسة.</p></div></div>
+        <div class="service-card"><img src="a.jpg"><div class="card-content"><h3 id="s3-t">العلاج المائي</h3><p id="s3-p">مسبح دافئ يساعد على تقوية المفاصل والعضلات بطريقة ممتعة وآمنة.</p></div></div>
+        <div class="service-card"><img src="www.jpg"><div class="card-content"><h3 id="s4-t">خدمة التوصيل</h3><p id="s4-p">سيارات مجهزة لنقل كلبك من وإلى الفندق بكل راحة وأمان.</p></div></div>
+        <div class="service-card"><img src="qq.jpg"><div class="card-content"><h3 id="s5-t">بث مباشر</h3><p id="s5-p">يمكنك مشاهدة كلبك في أي وقت عبر تطبيقنا الخاص من خلال كاميرات الـ HD.</p></div></div>
+        <div class="service-card"><img src="qa.jpg"><div class="card-content"><h3 id="s6-t">وجبات غذائية خاصة</h3><p id="s6-p">قائمة طعام محضرة طازجة بناءً على توصيات الطبيب البيطري لكل كلب.</p></div></div>
+    </div>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()">🌗</button>
+    <button class="acc-btn" onclick="speakText()">🔊</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">A-</button>
+</div>
+
+<footer>
+    <p>&copy; 2026 فندق لوفينغ هومز - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز",
+            nav: ["الرئيسية", "عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            mainT: "خدماتنا المتميزة",
+            mainD: "نحن فخورون بتقديم مجموعة متكاملة من الخدمات التي صُممت خصيصاً لتلبي احتياجات كلبك البدنية والنفسية.",
+            services: [
+                {t: "إقامة 5 نجوم", p: "أجنحة فاخرة مع تحكم كامل بالحرارة وإضاءة مريحة تضمن نوماً هادئاً."},
+                {t: "السبا والحلاقة", p: "خدمات تنظيف كاملة، قص شعر، وتقليم أظافر باستخدام منتجات طبيعية 100%."},
+                {t: "العلاج المائي", p: "مسبح دافئ يساعد على تقوية المفاصل والعضلات بطريقة ممتعة وآمنة."},
+                {t: "خدمة التوصيل", p: "سيارات مجهزة لنقل كلبك من وإلى الفندق بكل راحة وأمان."},
+                {t: "بث مباشر", p: "يمكنك مشاهدة كلبك في أي وقت عبر تطبيقنا الخاص من خلال كاميرات الـ HD."},
+                {t: "وجبات غذائية خاصة", p: "قائمة طعام محضرة طازجة بناءً على توصيات الطبيب البيطري لكل كلب."}
+            ]
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["Home", "About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            mainT: "Our Premium Services",
+            mainD: "We are proud to offer a full range of services designed specifically to meet your dog's physical and psychological needs.",
+            services: [
+                {t: "5-Star Accommodation", p: "Luxury suites with full climate control and comfortable lighting for a peaceful sleep."},
+                {t: "Spa & Grooming", p: "Full cleaning services, haircut, and nail trimming using 100% natural products."},
+                {t: "Hydrotherapy", p: "A warm pool that helps strengthen joints and muscles in a fun and safe way."},
+                {t: "Transportation Service", p: "Equipped vehicles to transport your dog to and from the hotel in comfort and safety."},
+                {t: "Live Streaming", p: "Watch your dog anytime via our app using HD cameras."},
+                {t: "Special Dietary Meals", p: "Freshly prepared meal plans based on veterinarian recommendations for each dog."}
+            ]
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('main-title').innerText = t.mainT;
+        document.getElementById('main-desc').innerText = t.mainD;
+        t.services.forEach((s, i) => {
+            document.getElementById('s'+(i+1)+'-t').innerText = s.t;
+            document.getElementById('s'+(i+1)+'-p').innerText = s.p;
+        });
+        document.querySelectorAll('#nav-menu .nav-btn').forEach((btn, i) => btn.innerText = t.nav[i]);
+    }
+
+    function toggleMode() {
+        const isDark = document.body.style.backgroundColor === 'rgb(5, 31, 32)';
+        document.body.style.backgroundColor = isDark ? '#DAF1DE' : '#051F20';
+        document.body.style.color = isDark ? '#051F20' : 'white';
+    }
+
+    function speakText() {
+        const text = document.querySelector('.container').innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function changeFontSize(step) {
+        document.querySelectorAll('body, p, h1, h2, h3, li').forEach(el => {
+            let size = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (size + step) + 'px';
+        });
+    }
+</script>
+
+</body>
+</html>

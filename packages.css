@@ -1,0 +1,237 @@
+:root {
+    --dark-green: #051F20;
+    --forest-green: #0B2B26;
+    --muted-green: #235347;
+    --sage-green: #8EB69B;
+    --light-mint: #DAF1DE;
+    --white: #ffffff;
+        /* الألوان الموجودة سابقاً */
+        --currency: " HKD"; 
+
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--light-mint);
+    color: var(--dark-green);
+    transition: 0.3s;
+}
+
+/* هيدر عصري ونحيف */
+header {
+    background-color: var(--forest-green);
+    color: white;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.logo-img { width: 35px; height: 35px; border-radius: 50%; background: var(--sage-green); display: flex; justify-content: center; align-items: center; border: 2px solid white; }
+header h1 { font-size: 1.2rem; margin: 0; }
+
+nav { display: flex; gap: 10px; }
+.nav-btn { color: white; text-decoration: none; font-size: 0.9rem; padding: 8px 12px; border-radius: 5px; transition: 0.3s; }
+.nav-btn:hover { background: var(--muted-green); }
+
+.container { max-width: 1200px; margin: 40px auto; padding: 20px; }
+
+.title-section { text-align: center; margin-bottom: 50px; }
+.title-section h2 { font-size: 2.8rem; color: var(--forest-green); }
+
+/* حاوية الحزم */
+.packages-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.package-card {
+    background: white;
+    width: 320px;
+    border-radius: 25px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.4s;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.package-card:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+/* تمييز الحزمة المتميزة */
+.featured {
+    background-color: var(--forest-green);
+    color: white;
+    transform: scale(1.1);
+    border: none;
+    z-index: 2;
+}
+.featured:hover { transform: scale(1.15); }
+.featured h3, .featured .price { color: var(--sage-green); }
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--sage-green);
+    color: var(--dark-green);
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.package-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
+.price { font-size: 2.5rem; font-weight: bold; margin-bottom: 25px; display: block; }
+.price span { font-size: 1rem; }
+
+.features-list { list-style: none; padding: 0; margin-bottom: 30px; text-align: right; }
+.features-list li { margin-bottom: 15px; font-size: 1.05rem; }
+.features-list li::before { content: "✔"; margin-left: 10px; color: var(--sage-green); }
+
+.book-btn {
+    background-color: var(--sage-green);
+    color: var(--dark-green);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.featured .book-btn { background-color: var(--white); }
+.book-btn:hover { background-color: var(--muted-green); color: white; }
+
+footer { background: var(--dark-green); color: white; text-align: center; padding: 25px; margin-top: 50px; }
+
+.accessibility { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; }
+.acc-btn { background: var(--forest-green); color: white; border: none; padding: 12px; border-radius: 50%; cursor: pointer; width: 45px; height: 45px; }
+
+@media (max-width: 768px) {
+    .featured { transform: scale(1); }
+    .featured:hover { transform: scale(1.05); }
+}
+
+/* التنسيقات الإضافية لأزرار الدعم */
+:root {
+    --dark-green: #051F20;
+    --forest-green: #0B2B26;
+    --muted-green: #235347;
+    --sage-green: #8EB69B;
+    --light-mint: #DAF1DE;
+    --white: #ffffff;
+}
+
+/* أزرار إمكانية الوصول الثابتة */
+.accessibility { 
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    z-index: 1000; 
+}
+
+.acc-btn { 
+    background: var(--forest-green); 
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    width: 50px; 
+    height: 50px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.3rem; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.acc-btn:hover { transform: scale(1.1); background: var(--muted-green); }
+
+/* تنسيق الوضع الليلي */
+.dark-mode { 
+    background-color: var(--dark-green) !important; 
+    color: white !important; 
+}
+.dark-mode .package-card { 
+    background-color: var(--deep-teal); 
+    color: white; 
+    border-color: var(--muted-green); 
+}
+.dark-mode .title-section h2 { color: var(--sage-green); }
+.dark-mode .package-card:not(.featured) h3 { color: var(--sage-green); }
+
+footer { 
+    background: var(--dark-green); 
+    color: white; 
+    text-align: center; 
+    padding: 20px; 
+    margin-top: 50px; 
+}
+.acc-btn {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    /* باقي التنسيقات الموجودة عندك سابقاً */
+}
+
+
+/* تنسيق منطقة الشعار بالكامل */
+.logo-area {
+    display: flex;
+    align-items: center; /* لضمان توسط الشعار والنص عمودياً */
+    gap: 15px; /* مسافة بين الصورة والنص */
+    padding: 10px 0;
+}
+
+/* تنسيق حاوية الصورة */
+.logo-img img {
+    width: 65px; /* حجم مثالي يوازن بين الظهور والرقة */
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease; /* تأثير بسيط عند المرور بالماوس */
+}
+
+/* تكبير بسيط للشعار عند تمرير الماوس عليه */
+.logo-area:hover img {
+    transform: scale(1.05);
+}
+
+/* تنسيق النص المجاور للشعار */
+.logo-area h1 {
+    font-size: 1.6rem;
+    color: var(--white); /* ليتناسب مع الهيدر العنابي */
+    font-weight: bold;
+    margin: 0;
+}
+
+/* استجابة الشعار للهواتف */
+@media (max-width: 768px) {
+    .logo-img img {
+        width: 50px; /* حجم أصغر قليلاً للموبايل */
+    }
+    .logo-area h1 {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* تنسيق أزرار اللغة بجانب اللوجو */
+.lang-container { display: flex; gap: 5px; margin-right: 15px; }
+.lang-btn { background: #DAF1DE; color: #051F20; border: 1px solid #051F20; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+.lang-btn:hover { background: #051F20; color: #DAF1DE; }

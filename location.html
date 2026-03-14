@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقعنا - لوفينغ هومز</title>
+    <link rel="stylesheet" href="location.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="page-title">لوفينغ هومز</h1>
+        <div class="lang-container">
+            <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+        </div>
+    </div>
+    <nav id="nav-menu">
+        <a href="index.html" class="nav-btn">الرئيسية</a>
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn">خدماتنا</a>
+        <a href="products.html" class="nav-btn">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn">اتصل بنا</a>
+        <a href="location.html" class="nav-btn" style="background: var(--muted-green);">موقعنا</a>
+        <a href="reviews.html" class="nav-btn">التقييمات</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 id="pageTitle" style="text-align: center; color: var(--forest-green); font-size: 2.2rem; margin-bottom: 30px;">تفضل بزيارتنا في هونج كونج</h2>
+    
+    <div class="location-grid">
+        <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.534241517409!2d114.07590327591873!3d22.44654923761793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3403f9dc97db0727%3A0xb136a5d1e83bb71d!2s151%20Yuen%20Kong%20Village%2C%20Kam%20Sheung%20Rd%2C%20Yuen%20Long%2C%20Hong%20Kong!5e0!3m2!1sen!2sjo!4v1709581234567!5m2!1sen!2sjo" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="info-panel" id="contactInfo">
+            <div class="card">
+                <h3 id="loc-title">📍 الموقع الجغرافي</h3>
+                <p>151 قرية يوين كونغ، طريق كام شيونغ</p>
+                <p>يوين لونغ، هونج كونج</p>
+            </div>
+            <div class="card">
+                <h3 id="call-title">📞 تواصل مباشر</h3>
+                <p>الهاتف: 70385411</p>
+                <p>واتساب: 27416714</p>
+            </div>
+            <div class="card">
+                <h3 id="hours-title">🕗 ساعات الاستقبال</h3>
+                <p id="hours-text">يومياً: 9:00 صباحاً - 8:00 مساءً</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()" title="تبديل الوضع">🌗</button>
+    <button class="acc-btn" onclick="speakText()" title="قراءة النص">🔊</button>
+    <button class="acc-btn" onclick="changeFontSize(2)" title="تكبير الخط">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)" title="تصغير الخط">A-</button>
+</div>
+
+<footer>
+    <p>© 2026 فندق لوفينغ هومز - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز",
+            nav: ["الرئيسية", "عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            pageTitle: "تفضل بزيارتنا في هونج كونج",
+            locTitle: "📍 الموقع الجغرافي", callTitle: "📞 تواصل مباشر", hoursTitle: "🕗 ساعات الاستقبال",
+            hoursText: "يومياً: 9:00 صباحاً - 8:00 مساءً"
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["Home", "About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            pageTitle: "Visit Us in Hong Kong",
+            locTitle: "📍 Location", callTitle: "📞 Direct Contact", hoursTitle: "🕗 Reception Hours",
+            hoursText: "Daily: 9:00 AM - 8:00 PM"
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('pageTitle').innerText = t.pageTitle;
+        document.getElementById('loc-title').innerText = t.locTitle;
+        document.getElementById('call-title').innerText = t.callTitle;
+        document.getElementById('hours-title').innerText = t.hoursTitle;
+        document.getElementById('hours-text').innerText = t.hoursText;
+        
+        const navLinks = document.querySelectorAll('#nav-menu .nav-btn');
+        t.nav.forEach((text, i) => navLinks[i].innerText = text);
+    }
+
+    function toggleMode() { document.body.classList.toggle('dark-mode'); }
+
+    function changeFontSize(step) {
+        document.querySelectorAll('p, h2, h3, .card').forEach(el => {
+            let size = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (size + step) + 'px';
+        });
+    }
+
+    function speakText() {
+        const fullContent = document.getElementById('pageTitle').innerText + ". " + document.getElementById('contactInfo').innerText;
+        const msg = new SpeechSynthesisUtterance(fullContent);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+
+</body>
+</html>

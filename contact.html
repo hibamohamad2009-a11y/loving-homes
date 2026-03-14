@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - لوفينغ هومز</title>
+    <link rel="stylesheet" href="contact.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-img">
+            <img src="logo (2).png" alt="Logo">
+        </div>
+        <h1 id="page-title">لوفينغ هومز</h1>
+        <div class="lang-container">
+            <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+        </div>
+    </div>
+    <nav id="nav-menu">
+        <a href="index.html" class="nav-btn">الرئيسية</a>
+        <a href="About Us.html" class="nav-btn">عن الفندق</a>
+        <a href="services.html" class="nav-btn">خدماتنا</a>
+        <a href="products.html" class="nav-btn">منتجاتنا</a>
+        <a href="packages.html" class="nav-btn">الحزم</a>
+        <a href="contact.html" class="nav-btn" style="background: var(--muted-green);">اتصل بنا</a>
+        <a href="location.html" class="nav-btn">موقعنا</a>
+        <a href="reviews.html" class="nav-btn">التقييمات</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 id="form-title">تأكيد الحجز والاستفسار</h2>
+    <form id="bookingForm">
+        <div class="form-group">
+            <label id="label-name">الاسم الكامل</label>
+            <input type="text" placeholder="أدخل اسمك هنا" required>
+        </div>
+        <div class="form-group">
+            <label id="label-phone">رقم الهاتف</label>
+            <input type="tel" placeholder="07XXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label id="label-package">الحزمة المختارة</label>
+            <input type="text" id="selectedPackage" readonly style="background: #f9f9f9; font-weight: bold; color: var(--forest-green);">
+        </div>
+        <div class="form-group">
+            <label id="label-notes">رسالتك أو ملاحظاتك</label>
+            <textarea rows="4" id="notes" placeholder="هل لديك أي تعليمات خاصة لكلبك؟"></textarea>
+        </div>
+        <button type="button" class="submit-btn" id="submit-btn" onclick="submitForm()">إرسال الطلب الآن</button>
+    </form>
+</div>
+
+<div class="accessibility">
+    <button class="acc-btn" onclick="toggleMode()">🌗</button>
+    <button class="acc-btn" onclick="speakText()">🔊</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">A+</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">A-</button>
+</div>
+
+<footer>
+    <p>&copy; 2026 فندق لوفينغ هومز - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    const translations = {
+        ar: {
+            title: "لوفينغ هومز",
+            nav: ["الرئيسية", "عن الفندق", "خدماتنا", "منتجاتنا", "الحزم", "اتصل بنا", "موقعنا", "التقييمات"],
+            formT: "تأكيد الحجز والاستفسار",
+            labelN: "الاسم الكامل", labelP: "رقم الهاتف", labelPack: "الحزمة المختارة", labelNote: "رسالتك أو ملاحظاتك",
+            btnSubmit: "إرسال الطلب الآن",
+            msg: "شكراً لك! تم استلام طلبك. سنتواصل معك قريباً."
+        },
+        en: {
+            title: "Loving Homes",
+            nav: ["Home", "About Us", "Services", "Products", "Packages", "Contact Us", "Location", "Reviews"],
+            formT: "Booking Confirmation & Inquiry",
+            labelN: "Full Name", labelP: "Phone Number", labelPack: "Selected Package", labelNote: "Your Message or Notes",
+            btnSubmit: "Send Request Now",
+            msg: "Thank you! Your request has been received. We will contact you soon."
+        }
+    };
+
+    function changeLanguage(lang) {
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('form-title').innerText = t.formT;
+        document.getElementById('label-name').innerText = t.labelN;
+        document.getElementById('label-phone').innerText = t.labelP;
+        document.getElementById('label-package').innerText = t.labelPack;
+        document.getElementById('label-notes').innerText = t.labelNote;
+        document.getElementById('submit-btn').innerText = t.btnSubmit;
+        
+        const navLinks = document.querySelectorAll('#nav-menu .nav-btn');
+        t.nav.forEach((text, i) => navLinks[i].innerText = text);
+    }
+
+    // المنطق الأصلي الخاص بك
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const packageName = urlParams.get('package');
+        document.getElementById('selectedPackage').value = packageName ? "حزمة " + packageName : "استفسار عام";
+    };
+
+    function submitForm() {
+        alert("شكراً لك! تم استلام طلبك.");
+        window.location.href = "home.html";
+    }
+
+    function toggleMode() { document.body.classList.toggle('dark-mode'); }
+
+    function speakText() {
+        const fullText = document.getElementById('form-title').innerText + ". يرجى تعبئة بياناتك لإتمام الحجز.";
+        const msg = new SpeechSynthesisUtterance(fullText);
+        msg.lang = document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function changeFontSize(step) {
+        document.querySelectorAll('body, p, h1, h2, input, textarea, button').forEach(el => {
+            let size = parseFloat(window.getComputedStyle(el).fontSize);
+            el.style.fontSize = (size + step) + 'px';
+        });
+    }
+</script>
+
+</body>
+</html>
